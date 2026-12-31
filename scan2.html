@@ -1,0 +1,14 @@
+<!doctype html><html><body><pre id=o>scanning...</pre><script>
+(async()=>{
+ const ports=[80, 443, 3000, 3001, 4000, 5000, 5173, 8000, 8080, 8081, 8443, 8888, 9000, 9090, 9222, 5432, 6379, 11211, 27017];
+ const out=[];
+ for(const p of ports){
+  const t0=performance.now();
+  try{
+   await Promise.race([fetch("http://127.0.0.1:"+p+"/",{mode:"no-cors",cache:"no-store"}), new Promise((_,rej)=>setTimeout(()=>rej("timeout"),900))]);
+   out.push(p+":open("+Math.round(performance.now()-t0)+")");
+  }catch(e){ out.push(p+":"+((typeof e==="string")?e:"err")); }
+ }
+ document.getElementById("o").textContent=out.join(" | ");
+})();
+</script></body></html>
